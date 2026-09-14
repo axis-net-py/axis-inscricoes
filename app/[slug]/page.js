@@ -18,6 +18,7 @@ export default async function EventPage({ params }) {
   const configuredKeys = new Set(e.fields.map((f) => f.field_key));
   const event = {
     ...e,
+    ...(lap ? { bank_name: "Banco Atlas", bank_holder_id: "CI 9501106" } : {}),
     fields: lap
       ? [
           ...e.fields,
