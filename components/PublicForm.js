@@ -397,18 +397,6 @@ export default function PublicForm({ event }) {
                       </p>
                       <div className="transfer-bank-data">
                         <BankRow label={c.bankName} value={event.bank_name} />
-                        <BankRow
-                          label={c.accountType}
-                          value={event.bank_account_type}
-                        />
-                        <BankRow
-                          label={c.accountPYG}
-                          value={event.bank_account_primary}
-                        />
-                        <BankRow
-                          label={c.accountUSD}
-                          value={event.bank_account_secondary}
-                        />
                         <BankRow label={c.holder} value={event.bank_holder} />
                         <BankRow
                           label={c.identification}
