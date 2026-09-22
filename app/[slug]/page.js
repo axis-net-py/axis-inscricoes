@@ -14,7 +14,13 @@ export default async function EventPage({ params }) {
   const { slug } = await params;
   const e = await getEventBySlug(slug);
   if (!e) notFound();
-  const lap = e.slug === "lap18";
+  const isLap19 = e.slug === "lap19";
+  const isLap18 = e.slug === "lap18";
+  const lap = isLap18 || isLap19 || e.slug.startsWith("lap");
+  const editionText = isLap19 ? "19ª Edição" : isLap18 ? "18ª Edição" : (e.slug.match(/lap(\d+)/i) ? `${e.slug.match(/lap(\d+)/i)[1]}ª Edição` : "Método LAP");
+  const dateText = isLap19
+    ? { days: "23, 24 e 25", monthYear: "de novembro de 2026" }
+    : { days: "16, 17 e 18", monthYear: "de setembro de 2026" };
   const configuredKeys = new Set(e.fields.map((f) => f.field_key));
   const event = {
     ...e,
@@ -35,7 +41,7 @@ export default async function EventPage({ params }) {
     ? "https://maps.app.goo.gl/rmewRTKDqBp9xcgM8?g_st=ic"
     : null;
   const logoSrc = lap
-    ? "https://raw.githubusercontent.com/axis-net-py/metodolap18/main/logo.png"
+    ? (isLap19 ? "https://raw.githubusercontent.com/axis-net-py/metodolap19/main/logo.png" : "https://raw.githubusercontent.com/axis-net-py/metodolap18/main/logo.png")
     : null;
   return (
     <main className="event-page">
@@ -45,7 +51,7 @@ export default async function EventPage({ params }) {
         <div className="event-wrap hero-inner">
           {lap && <img className="lap-logo" src={logoSrc} alt="Método LAP" />}
           <div className="hero-copy">
-            {lap && <span className="lap-edition">18ª Edição</span>}
+            {lap && <span className="lap-edition">{editionText}</span>}
             <span className="kicker gold">FORMULÁRIO OFICIAL</span>
             {lap ? (
               <h1 className="lap-title">
@@ -57,7 +63,7 @@ export default async function EventPage({ params }) {
             )}
             <div className="hero-meta">
               <p>
-                <strong>16, 17 e 18</strong> de setembro de 2026
+                <strong>{dateText.days}</strong> {dateText.monthYear}
               </p>
               <a
                 className="hero-venue"

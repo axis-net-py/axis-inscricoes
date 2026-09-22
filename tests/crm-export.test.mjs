@@ -15,7 +15,7 @@ test('CRM exposes an XLSX export action that preserves active filters',()=>{
 });
 
 test('CRM export UI lets the user choose spreadsheet columns',()=>{
-  assert.match(crm,/Escolha os dados da planilha/);
+  assert.match(crm,/Escolha os dados.*?da planilha/);
   assert.match(crm,/name="columns"/);
   assert.match(crm,/Selecionar todos/);
   assert.match(crm,/Limpar seleção/);

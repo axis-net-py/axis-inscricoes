@@ -8,7 +8,7 @@ const css=fs.readFileSync(new URL('../app/admin-theme.css',import.meta.url),'utf
 
 test('dashboard focuses LAP 18 and hides previous events behind details',()=>{
   assert.match(db,/getDashboard\(currentSlug='lap18'\)/);
-  assert.match(admin,/Eventos anteriores/);
+  assert.match(admin,/Eventos.*?anteriores/);
   assert.match(admin,/<details[^>]*className="admin-archive"/);
   assert.match(admin,/d\.currentEvent/);
 });

@@ -132,7 +132,7 @@ export default function PublicForm({ event }) {
     return (
       <section className="success-card success-premium">
         <div className="success-mark">✓</div>
-        <span className="kicker gold">{c.successKicker}</span>
+        <span className="kicker gold">{event.slug === 'lap19' ? 'MÉTODO LAP 19' : (event.slug === 'lap18' ? 'MÉTODO LAP 18' : c.successKicker)}</span>
         <h2>
           {c.success}
           <br />
@@ -293,7 +293,7 @@ export default function PublicForm({ event }) {
           if (f.field_key === "payment_proof")
             return (
               <section className="field upload" key={f.id}>
-                {event.slug === "lap18" && (
+                {(event.slug === "lap18" || event.slug === "lap19" || event.slug?.startsWith("lap")) && (
                   <LapPricingPanel placement="mobile" />
                 )}
                 <span className="kicker">{c.paymentTitle}</span>
@@ -337,7 +337,7 @@ export default function PublicForm({ event }) {
                       onChange={(e) =>
                         setPaymentCode(e.target.value.toUpperCase())
                       }
-                      placeholder="LAP18-EMP-XXXX"
+                      placeholder={`${(event.slug || "LAP").toUpperCase()}-EMP-XXXX`}
                     />
                     <small>{c.existingCodeHelp}</small>
                     {!paymentCode.trim() && (

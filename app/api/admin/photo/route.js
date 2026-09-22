@@ -23,7 +23,8 @@ export async function GET(request){
     const reader=response.body.getReader(); const chunks=[]; let size=0;
     while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>10*1024*1024){await reader.cancel();throw new Error('Photo too large');}chunks.push(value);}
     const original=Buffer.concat(chunks);
-    const art=row.slug==='lap18'?await renderSocialArt(original,`${row.first_name} ${row.last_name}`):original;
-    return new NextResponse(art,{headers:{'Content-Type':row.slug==='lap18'?'image/png':response.headers.get('content-type')||'application/octet-stream','Content-Disposition':`attachment; filename="${row.slug==='lap18'?'lap18-euvou':'foto'}-${id}${row.slug==='lap18'?'.png':''}"`,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+    const isLap=['lap18','lap19'].includes(row.slug)||row.slug?.startsWith('lap');
+    const art=isLap?await renderSocialArt(original,`${row.first_name} ${row.last_name}`,row.slug):original;
+    return new NextResponse(art,{headers:{'Content-Type':isLap?'image/png':response.headers.get('content-type')||'application/octet-stream','Content-Disposition':`attachment; filename="${isLap?`${row.slug}-euvou`:'foto'}-${id}${isLap?'.png':''}"`,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
   }catch(error){console.error('Social art download failed',error.message);return NextResponse.json({error:'Não foi possível gerar a arte. Tente novamente.'},{status:500});}
 }

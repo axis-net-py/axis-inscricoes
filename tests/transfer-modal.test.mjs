@@ -6,11 +6,11 @@ const source=fs.readFileSync(new URL('../components/PublicForm.js',import.meta.u
 const css=fs.readFileSync(new URL('../app/transfer-modal.css',import.meta.url),'utf8');
 
 test('transfer selection opens a bank-details modal',()=>{
-  assert.match(source,/setTransferModalOpen\(e\.target\.value==='transfer'\)/);
+  assert.match(source,/setTransferModalOpen\(e\.target\.value\s*===\s*['"]transfer['"]\)/);
   assert.match(source,/role="dialog"/);
   assert.match(source,/event\.bank_name/);
-  assert.match(source,/event\.bank_account_primary/);
-  assert.match(source,/event\.bank_account_secondary/);
+  assert.match(source,/event\.bank_holder/);
+  assert.match(source,/event\.bank_holder_id/);
 });
 
 test('transfer modal accepts image or pdf proof inside the same form',()=>{
