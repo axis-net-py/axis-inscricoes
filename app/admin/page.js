@@ -16,7 +16,7 @@ export default async function Admin({ searchParams }){
   const raw=await searchParams;
   const currentSlug=raw?.event||'lap19';
   const d=await getDashboard(currentSlug);
-  const eventTitle=d.currentEvent?.name||'Método LAP 19 — Liderança em Alta Performance';
+  const eventTitle=d.currentEvent?.name||'Método LAP 19 — Liderar em Alta Performance';
   const eventKicker=d.currentEvent?.slug?.toUpperCase()||'LAP 19';
   return <div className="admin-shell">
     <header className="admin-top"><div className="admin-wrap admin-top-inner"><div><span className="admin-kicker">GESTÃO DE ALTA PERFORMANCE</span><div className="admin-brand">AXIS <span>CRM</span></div></div><nav className="adminnav"><a href="/admin">Dashboard</a><a href="/admin/crm">CRM</a><a href="/lap19" target="_blank">Ver LAP 19</a><a href="/lap18" target="_blank">Ver LAP 18</a><form method="post" action="/api/admin/logout"><button className="admin-logout">Sair</button></form></nav></div></header>

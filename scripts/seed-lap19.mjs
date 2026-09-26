@@ -24,6 +24,11 @@ export async function ensureLap19(sqlInstance) {
   const sql = sqlInstance || neon(getDatabaseUrl());
   const existing = await sql`SELECT * FROM events WHERE slug='lap19' LIMIT 1`;
   if (existing[0]) {
+    if (existing[0].name !== 'Método LAP 19 — Liderar em Alta Performance') {
+      await sql`UPDATE events SET name='Método LAP 19 — Liderar em Alta Performance' WHERE slug='lap19'`;
+      existing[0].name = 'Método LAP 19 — Liderar em Alta Performance';
+      console.log('Updated LAP 19 name to:', existing[0].name);
+    }
     console.log('LAP 19 already exists:', existing[0].id);
     return existing[0];
   }
@@ -43,7 +48,7 @@ export async function ensureLap19(sqlInstance) {
     bank_holder, bank_holder_id, confirmation_message
   ) VALUES(
     ${lap19Id},
-    'Método LAP 19 — Liderança em Alta Performance',
+    'Método LAP 19 — Liderar em Alta Performance',
     'lap19',
     ${lap18.description},
     'published',

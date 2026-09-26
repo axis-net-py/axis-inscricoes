@@ -14,6 +14,7 @@ test('Event page supports LAP 19 edition, dates and logo', () => {
   assert.match(pageSource, /23, 24 e 25/);
   assert.match(pageSource, /de novembro de 2026/);
   assert.match(pageSource, /metodolap19\/main\/logo\.png/);
+  assert.match(pageSource, /<span className="title-light">Liderar em<\/span>/);
 });
 
 test('PublicForm supports LAP 19 pricing panel and dynamic group code placeholder', () => {

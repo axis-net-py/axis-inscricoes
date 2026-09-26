@@ -55,7 +55,7 @@ export default async function EventPage({ params }) {
             <span className="kicker gold">FORMULÁRIO OFICIAL</span>
             {lap ? (
               <h1 className="lap-title">
-                <span className="title-light">Liderança em</span>
+                <span className="title-light">Liderar em</span>
                 <em>Alta Performance</em>
               </h1>
             ) : (
