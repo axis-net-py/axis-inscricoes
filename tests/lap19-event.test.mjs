@@ -11,8 +11,8 @@ const nextConfigSource = fs.readFileSync(new URL('../next.config.mjs', import.me
 test('Event page supports LAP 19 edition, dates and logo', () => {
   assert.match(pageSource, /isLap19\s*=\s*e\.slug\s*===\s*["']lap19["']/);
   assert.match(pageSource, /19ª Edição/);
-  assert.match(pageSource, /23, 24 e 25/);
-  assert.match(pageSource, /de novembro de 2026/);
+  assert.match(pageSource, /2, 3 e 4/);
+  assert.match(pageSource, /de dezembro de 2026/);
   assert.match(pageSource, /metodolap19\/main\/logo\.png/);
   assert.match(pageSource, /<span className="title-light">Liderar em<\/span>/);
 });

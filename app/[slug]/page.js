@@ -19,7 +19,7 @@ export default async function EventPage({ params }) {
   const lap = isLap18 || isLap19 || e.slug.startsWith("lap");
   const editionText = isLap19 ? "19ª Edição" : isLap18 ? "18ª Edição" : (e.slug.match(/lap(\d+)/i) ? `${e.slug.match(/lap(\d+)/i)[1]}ª Edição` : "Método LAP");
   const dateText = isLap19
-    ? { days: "23, 24 e 25", monthYear: "de novembro de 2026" }
+    ? { days: "2, 3 e 4", monthYear: "de dezembro de 2026" }
     : { days: "16, 17 e 18", monthYear: "de setembro de 2026" };
   const configuredKeys = new Set(e.fields.map((f) => f.field_key));
   const event = {
