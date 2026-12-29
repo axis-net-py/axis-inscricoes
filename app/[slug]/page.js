@@ -41,7 +41,7 @@ export default async function EventPage({ params }) {
     ? "https://maps.app.goo.gl/rmewRTKDqBp9xcgM8?g_st=ic"
     : null;
   const logoSrc = lap
-    ? (isLap19 ? "https://raw.githubusercontent.com/axis-net-py/metodolap19/main/logo.png" : "https://raw.githubusercontent.com/axis-net-py/metodolap18/main/logo.png")
+    ? "https://raw.githubusercontent.com/axis-net-py/metodolap19/main/logo.png"
     : null;
   return (
     <main className="event-page">
